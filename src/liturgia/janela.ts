@@ -17,7 +17,7 @@ export function hoje(agora = new Date()): Date {
 
 /** Nome do santo com o tratamento: "Santo Estêvão, protomártir", "Santos Inocentes, mártires", "São Francisco Xavier, presbítero". */
 export function comTratamento(nome: string): string {
-  if (/^(S[ãa]o|Santo|Santa|Santos|Santas|Nossa|Imaculad|Bem-aventurad|Jesus|Todos|Fiéis|Dedicação|Anunciação|Apresentação|Sagrad|Santíssim)/.test(nome)) return nome;
+  if (/^(S[ãa]o|Santo|Santa|Santos|Santas|Nossa|Imaculad|Bem-aventurad|Jesus|Todos|Fiéis|Dedicação|Anunciação|Apresentação|Sagrad|Santíssim|Conversão|Cátedra|Natividade|Martírio|Exaltação|Transfiguração|Assunção|Visitação|Degolação|Dedicação)/.test(nome)) return nome;
   const [quem, oque = ""] = nome.split(/, (.+)/);
   if (/^(mártires|bispos|presbíteros|apóstolos|religiosos|virgens)\b/.test(oque) || / e (?![a-z])/.test(quem)) return "Santos " + nome;
   const prenome = quem.split(" ")[0];
