@@ -1,7 +1,7 @@
 {
   "name": "veritas-in-caritate",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Apologética católica com a Bíblia, o Catecismo e a Tradição.",
   "type": "module",
   "scripts": {

@@ -6,6 +6,7 @@ import { numeroCIC, textoParaCopiar, tituloFicha } from "./telas";
 import type { Ficha, Referencia } from "./tipos";
 import { esc, norm } from "./util";
 import { buscarConhecer, linhaConhecer, portaConhecerHTML } from "./conhecer";
+import { cartaoLiturgiaHTML, hoje } from "./liturgia/janela";
 
 /** Endereço do Praesto Sum, o app irmão sobre a liturgia. */
 export const PRAESTO = "https://gd-root.github.io/praesto-summ/";
@@ -94,7 +95,8 @@ function linhaFicha(t: number, b: number, i: number, d: Ficha, l: Lidas, onde = 
 }
 
 /* ---------------- Início ---------------- */
-export function inicioHTML(l: Lidas): string {
+/** dia: a data do cartão "Liturgia de hoje" (normalmente hoje, no aparelho). */
+export function inicioHTML(l: Lidas, dia: Date = hoje()): string {
   const atalhos = ATALHOS.map(([nome, id, i]) => {
     const tb = acharBloco(id);
     return tb ? `<a class="atalho" href="#t/${tb[0]}/${tb[1]}${i === undefined ? "" : "/" + i}">${esc(nome)}</a>` : "";
@@ -105,13 +107,15 @@ export function inicioHTML(l: Lidas): string {
     return tb && d ? linhaFicha(tb[0], tb[1], i, d, l) : "";
   }).join("");
   return '<div class="espaco"></div>' +
+    /* a liturgia do dia: o nome do dia, a cor e as referências das leituras (abre a janela) */
+    cartaoLiturgiaHTML(dia) +
     `<section class="painel centro"><p class="sobre-rot">Apologética católica</p><h2>O que perguntaram a você hoje?</h2>` +
     `<form class="busca" data-ir-busca><span>${IC.busca}</span><input type="search" name="q" placeholder="Digite a objeção ou a passagem…" aria-label="Buscar objeção ou passagem" autocomplete="off"></form>` +
     `<nav class="atalhos" aria-label="Atalhos">${atalhos}</nav></section>` +
     `<h3 class="rot">Os temas <span>${plural(TEMAS.reduce((s, _, k) => s + totalTema(k), 0), "ficha", "fichas")}</span></h3>${livros(l)}` +
     `<h3 class="rot">Mais procuradas</h3><div class="painel lista">${proc}</div>` +
     /* atalho para o app irmão, o Praesto Sum (o guia da liturgia) */
-    `<a class="ponte" href="${PRAESTO}" target="_blank" rel="noopener"><img src="praesto-sum.png" alt="" width="52" height="52"><span class="txt"><b>Quer saber mais sobre a Santa Liturgia?</b><small>Abrir o Praesto Sum</small></span>${IC.chev}</a>` +
+    `<a class="ponte" href="${PRAESTO}" target="_blank" rel="noopener"><img src="praesto-sum.png" alt="" width="52" height="52"><span class="txt"><b>Vai servir na Santa Missa hoje?</b><small>Abrir o Praesto Sum</small></span>${IC.chev}</a>` +
     '<section class="painel centro sobre"><p>Para entender a fé, crescer nela e saber explicar com serenidade o que a Igreja crê e por quê: a passagem da Bíblia, o número do Catecismo e a voz dos primeiros cristãos.</p>' +
     "<p>As passagens bíblicas estão resumidas: abra a sua Bíblia na referência para ler o texto. Os números do Catecismo seguem o Catecismo da Igreja Católica. Conhecer a verdade para vivê-la e partilhá-la com caridade: quem pergunta merece respeito, mesmo quando discorda.</p>" +
     '<p class="verso">“Seguindo a verdade na caridade.”<small>Efésios 4,15</small></p></section>';

@@ -3,6 +3,8 @@ import "./estilos.css";
 import { TEMAS } from "./dados";
 import { janelaCatecismo, textoParaCopiar } from "./telas";
 import { CATEGORIAS, categoriaConhecerHTML, conhecerHTML, itemConhecerHTML } from "./conhecer";
+import { hoje, janelaLiturgia } from "./liturgia/janela";
+import { deISO, ehISO } from "./liturgia/datas";
 import { FUNDO_TEMA, blocoHTML, botaoSalvar, buscaHTML, chave, fichaHTML, inicioHTML, resultadosHTML, salvasHTML, simbolo, zerarLidas, temaHTML, temasHTML, type Lidas } from "./vistas";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -107,7 +109,7 @@ function render() {
     if (!buscaAtual) $<HTMLInputElement>("q").focus(); /* aberta pela lupa: já pronta para digitar */
   } else {
     fundo("veritas"); aba("inicio"); topo("Veritas in Caritate", "A verdade na caridade", null);
-    app.innerHTML = inicioHTML(lidas);
+    app.innerHTML = inicioHTML(lidas, diaDaLiturgia());
   }
 }
 
@@ -202,6 +204,22 @@ app.addEventListener("click", (e) => {
   const j = janelaCatecismo(b.dataset.ref!, CORES.find((t) => obj?.classList.contains(t)) || "");
   if (!j) return;
   mcaixa.className = j.cls; mtit.textContent = j.tit; mcorpo.innerHTML = j.corpo;
+  voltar = b; modal.hidden = false; mfechar.focus();
+});
+
+/* Liturgia de hoje: a data do aparelho; para conferir outro dia, abra o app com ?data=AAAA-MM-DD */
+function diaDaLiturgia(): Date {
+  const q = new URLSearchParams(location.search).get("data") || "";
+  return ehISO(q) ? deISO(q) : hoje();
+}
+app.addEventListener("click", (e) => {
+  const b = (e.target as Element).closest<HTMLElement>("[data-liturgia]");
+  if (!b) return;
+  const j = janelaLiturgia(diaDaLiturgia());
+  mcaixa.className = "mcaixa lit lit-" + j.cor;
+  mtit.innerHTML = '<small class="ldata">' + j.data + "</small>";
+  mtit.append(j.titulo);
+  mcorpo.innerHTML = j.corpo;
   voltar = b; modal.hidden = false; mfechar.focus();
 });
 modal.addEventListener("click", (e) => { if (e.target === modal || (e.target as Element).closest("#mfechar")) fechar(); });
