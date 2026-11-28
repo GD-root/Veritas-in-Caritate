@@ -188,3 +188,34 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .ponte img{flex:none;border-radius:14px;box-shadow:0 0 0 1px color-mix(in srgb,var(--ouro) 40%,transparent),0 4px 12px #0005}
 .ponte .txt{flex:1;min-width:0}.ponte b{display:block;font:700 15.5px/1.3 var(--body)}.ponte small{display:block;margin-top:2px;font:700 12px var(--body);letter-spacing:.06em;color:var(--ouro)}
 .ponte>svg{flex:none;color:var(--ouro)}
+/* Liturgia de hoje: o cartão do início (no formato do atalho do Praesto Sum) e a janela, na cor do dia, suave */
+.lit-verde{--lit:#5f8a6a}.lit-roxo{--lit:#7c6496}.lit-branco{--lit:#a8863a}.lit-vermelho{--lit:#7d2a3a}.lit-rosa{--lit:#c07f93}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .lit-verde{--lit:#8fbf98}:root:not([data-theme="light"]) .lit-roxo{--lit:#b49ad2}:root:not([data-theme="light"]) .lit-branco{--lit:#e6c66f}:root:not([data-theme="light"]) .lit-vermelho{--lit:#cf8394}:root:not([data-theme="light"]) .lit-rosa{--lit:#e4a9bb}
+}
+:root[data-theme="dark"] .lit-verde{--lit:#8fbf98}:root[data-theme="dark"] .lit-roxo{--lit:#b49ad2}:root[data-theme="dark"] .lit-branco{--lit:#e6c66f}:root[data-theme="dark"] .lit-vermelho{--lit:#cf8394}:root[data-theme="dark"] .lit-rosa{--lit:#e4a9bb}
+button.ponte{width:100%;font:inherit;text-align:left;cursor:pointer}
+.ponte.liturgia{border-color:color-mix(in srgb,var(--lit) 45%,transparent)}
+.ponte .lic{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:var(--lit);background:color-mix(in srgb,var(--lit) 14%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--lit) 40%,transparent)}
+.ponte.liturgia small{color:var(--muted);letter-spacing:.02em}
+.ponte.liturgia>svg{color:var(--lit)}
+.ponte:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.mcaixa.lit{border-top-color:var(--lit)}
+.mcaixa.lit h2{color:var(--ink)}
+.ldata{display:block;margin-bottom:6px;font:700 11.5px var(--body);letter-spacing:.14em;font-variant:small-caps;text-transform:lowercase;color:var(--muted)}
+.ltag{display:inline-flex;align-items:center;gap:8px;margin:0 auto;padding:4px 12px;border-radius:99px;font:700 13px var(--body);color:var(--ink);background:color-mix(in srgb,var(--lit) 12%,transparent);border:1px solid color-mix(in srgb,var(--lit) 35%,transparent)}
+.ltag i{width:10px;height:10px;border-radius:50%;background:var(--lit)}
+.ldestaque{padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--lit) 9%,transparent);border-left:3px solid var(--lit);text-align:left}
+.ldestaque small{display:block;font:800 10.5px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--lit)}
+.ldestaque b{display:block;margin-top:2px;font:600 16px/1.3 var(--display);color:var(--ink)}
+#mcorpo .ldestaque b{color:var(--ink)}
+.lleituras{list-style:none;margin:0;padding:0;text-align:left}
+.lleituras li{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;border-bottom:1px solid var(--line)}
+.lleituras li:last-child{border-bottom:0}
+.lleituras span{color:var(--muted);font-size:14px}
+#mcorpo .lleituras b{color:var(--ink);text-align:right;font-weight:700}
+.lnota{font-size:13.5px;color:var(--muted)}
+.lconvite{font-style:italic;color:var(--muted);font-size:14.5px}
+.ltag{align-self:center}
+#mfechar{font:700 14px var(--body);color:var(--ink);background:transparent;border:1px solid color-mix(in srgb,var(--lit,var(--accent)) 55%,transparent);border-radius:99px;padding:8px 22px;cursor:pointer}
+#mfechar:focus-visible{outline:3px solid var(--lit,var(--accent));outline-offset:2px}
