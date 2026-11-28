@@ -66,6 +66,17 @@ describe("janela", () => {
     expect(janelaLiturgia(D(2027, 1, 25)).titulo).toBe("Conversão de São Paulo");
     expect(semTags(janelaLiturgia(D(2027, 2, 2)).corpo)).toContain("Branco · Festa");
   });
+  it("a janela traz o calendário com a data do dia, as setas e, fora de hoje, o botão de voltar", () => {
+    const hojeTeste = D(2026, 11, 28);
+    const h = janelaLiturgia(D(2026, 12, 8), hojeTeste).corpo;
+    expect(h).toContain('type="date" data-lit-data value="2026-12-08"');
+    expect(h).toContain('data-lit-dia="-1"');
+    expect(h).toContain('data-lit-dia="1"');
+    expect(h).toContain("Voltar para hoje");
+    expect(janelaLiturgia(hojeTeste, hojeTeste).corpo).not.toContain("Voltar para hoje");
+    expect(semTags(h)).toContain("Neste dia a Igreja celebra");
+    expect(semTags(h)).toContain("propõe para este dia.");
+  });
   it("um dia que a tabela ainda não tem mostra o aviso, sem inventar leituras", () => {
     const t = semTags(janelaLiturgia(D(2027, 7, 14)).corpo);
     expect(t).toContain("ainda não estão no app");
