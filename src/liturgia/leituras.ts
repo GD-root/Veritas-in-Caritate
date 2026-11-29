@@ -52,7 +52,9 @@ export function chaveLeituras(dt: Date, r: DiaLiturgico): [keyof Tabela, string]
 /** As leituras do dia, ou null quando a tabela ainda não tem esse dia. */
 export function leiturasDoDia(dt: Date, r: DiaLiturgico): Leituras | null {
   const [parte, chave] = chaveLeituras(dt, r);
-  const e = T[parte][chave];
+  /* memória obrigatória com leituras próprias (ex.: São Timóteo e São Tito); as outras usam as do dia */
+  const md = dd(dt.getUTCMonth() + 1) + "-" + dd(dt.getUTCDate());
+  const e = (r.modo === "m" && T.santos[md]) || T[parte][chave];
   if (!e) return null;
   if ("l1" in e) return e as Leituras;
   const { ciclo, par } = anoLiturgico(dt);

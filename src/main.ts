@@ -4,7 +4,7 @@ import { TEMAS } from "./dados";
 import { janelaCatecismo, textoParaCopiar } from "./telas";
 import { CATEGORIAS, categoriaConhecerHTML, conhecerHTML, itemConhecerHTML } from "./conhecer";
 import { hoje, janelaLiturgia } from "./liturgia/janela";
-import { deISO, ehISO } from "./liturgia/datas";
+import { deISO, ehISO, mais } from "./liturgia/datas";
 import { FUNDO_TEMA, blocoHTML, botaoSalvar, buscaHTML, chave, fichaHTML, inicioHTML, resultadosHTML, salvasHTML, simbolo, zerarLidas, temaHTML, temasHTML, type Lidas } from "./vistas";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -212,15 +212,33 @@ function diaDaLiturgia(): Date {
   const q = new URLSearchParams(location.search).get("data") || "";
   return ehISO(q) ? deISO(q) : hoje();
 }
-app.addEventListener("click", (e) => {
-  const b = (e.target as Element).closest<HTMLElement>("[data-liturgia]");
-  if (!b) return;
-  const j = janelaLiturgia(diaDaLiturgia());
+/* a janela da liturgia, num dia qualquer (o calendário dentro dela troca o dia) */
+function mostrarLiturgia(dt: Date) {
+  const j = janelaLiturgia(dt, diaDaLiturgia());
   mcaixa.className = "mcaixa lit lit-" + j.cor;
   mtit.innerHTML = '<small class="ldata">' + j.data + "</small>";
   mtit.append(j.titulo);
   mcorpo.innerHTML = j.corpo;
+}
+let diaNaJanela = diaDaLiturgia();
+app.addEventListener("click", (e) => {
+  const b = (e.target as Element).closest<HTMLElement>("[data-liturgia]");
+  if (!b) return;
+  diaNaJanela = diaDaLiturgia();
+  mostrarLiturgia(diaNaJanela);
   voltar = b; modal.hidden = false; mfechar.focus();
+});
+mcorpo.addEventListener("click", (e) => {
+  const el = e.target as Element;
+  const seta = el.closest<HTMLElement>("[data-lit-dia]");
+  if (seta) { diaNaJanela = mais(diaNaJanela, Number(seta.dataset.litDia)); mostrarLiturgia(diaNaJanela); mcorpo.querySelector<HTMLElement>(`[data-lit-dia="${seta.dataset.litDia}"]`)?.focus(); return; }
+  if (el.closest("[data-lit-hoje]")) { diaNaJanela = diaDaLiturgia(); mostrarLiturgia(diaNaJanela); mcorpo.querySelector<HTMLElement>("[data-lit-data]")?.focus(); }
+});
+mcorpo.addEventListener("change", (e) => {
+  const inp = (e.target as Element).closest<HTMLInputElement>("[data-lit-data]");
+  if (!inp || !ehISO(inp.value)) return;
+  diaNaJanela = deISO(inp.value);
+  mostrarLiturgia(diaNaJanela);
 });
 modal.addEventListener("click", (e) => { if (e.target === modal || (e.target as Element).closest("#mfechar")) fechar(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) fechar(); });

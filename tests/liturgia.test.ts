@@ -47,14 +47,35 @@ describe("datas de teste", () => {
 });
 
 describe("janela", () => {
-  it("todo dia do Advento e do Natal de 2026-2027 tem as quatro partes e o convite", () => {
-    for (let i = 0; i < 44; i++) {
+  it("todo dia de 28/11/2026 até a véspera das Cinzas de 2027 tem as leituras e o convite", () => {
+    for (let i = 0; i < 74; i++) {
       const d = mais(D(2026, 11, 28), i);
       const t = semTags(janelaLiturgia(d).corpo);
       expect(t, d.toISOString()).toContain("1ª leitura");
       expect(t, d.toISOString()).toContain("Evangelho");
       expect(t).toContain("Tome a sua Bíblia e medite as leituras que a Igreja propõe para hoje.");
     }
+  });
+  it("Tempo Comum de 2027: domingo do Ano B, dia de semana do Ano I e memória com leituras próprias", () => {
+    const dom = semTags(janelaLiturgia(D(2027, 1, 24)).corpo);
+    for (const r of ["Verde · Ano B", "Jn 3,1-5.10", "Sl 24(25)", "1Cor 7,29-31", "Mc 1,14-20"]) expect(dom).toContain(r);
+    const seg = semTags(janelaLiturgia(D(2027, 1, 11)).corpo);
+    for (const r of ["Verde · Ano I", "Hb 1,1-6", "Sl 96(97)", "Mc 1,14-20"]) expect(seg).toContain(r);
+    const tt = semTags(janelaLiturgia(D(2027, 1, 26)).corpo);
+    for (const r of ["Santos Timóteo e Tito", "2Tm 1,1-8 ou Tt 1,1-5", "Lc 10,1-9"]) expect(tt).toContain(r);
+    expect(janelaLiturgia(D(2027, 1, 25)).titulo).toBe("Conversão de São Paulo");
+    expect(semTags(janelaLiturgia(D(2027, 2, 2)).corpo)).toContain("Branco · Festa");
+  });
+  it("a janela traz o calendário com a data do dia, as setas e, fora de hoje, o botão de voltar", () => {
+    const hojeTeste = D(2026, 11, 28);
+    const h = janelaLiturgia(D(2026, 12, 8), hojeTeste).corpo;
+    expect(h).toContain('type="date" data-lit-data value="2026-12-08"');
+    expect(h).toContain('data-lit-dia="-1"');
+    expect(h).toContain('data-lit-dia="1"');
+    expect(h).toContain("Voltar para hoje");
+    expect(janelaLiturgia(hojeTeste, hojeTeste).corpo).not.toContain("Voltar para hoje");
+    expect(semTags(h)).toContain("Neste dia a Igreja celebra");
+    expect(semTags(h)).toContain("propõe para este dia.");
   });
   it("um dia que a tabela ainda não tem mostra o aviso, sem inventar leituras", () => {
     const t = semTags(janelaLiturgia(D(2027, 7, 14)).corpo);

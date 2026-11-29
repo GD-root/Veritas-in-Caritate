@@ -1,7 +1,7 @@
 /* "Liturgia de hoje": o cartão do início e a janela com o dia, a cor e as referências das leituras.
    Funções puras (recebem a data e devolvem o HTML), para dar para testar. */
 import { esc } from "../util";
-import { D, ORD, dataLonga } from "./datas";
+import { D, ORD, dataLonga, igual, isoDe } from "./datas";
 import { diaLiturgico, type DiaLiturgico } from "./dia";
 import { anoLiturgico, leiturasDoDia } from "./leituras";
 import type { SantoDoDia } from "./santos";
@@ -17,7 +17,7 @@ export function hoje(agora = new Date()): Date {
 
 /** Nome do santo com o tratamento: "Santo Estêvão, protomártir", "Santos Inocentes, mártires", "São Francisco Xavier, presbítero". */
 export function comTratamento(nome: string): string {
-  if (/^(S[ãa]o|Santo|Santa|Santos|Santas|Nossa|Imaculad|Bem-aventurad|Jesus|Todos|Fiéis|Dedicação|Anunciação|Apresentação|Sagrad|Santíssim)/.test(nome)) return nome;
+  if (/^(S[ãa]o|Santo|Santa|Santos|Santas|Nossa|Imaculad|Bem-aventurad|Jesus|Todos|Fiéis|Dedicação|Anunciação|Apresentação|Sagrad|Santíssim|Conversão|Cátedra|Natividade|Martírio|Exaltação|Transfiguração|Assunção|Visitação|Degolação|Dedicação)/.test(nome)) return nome;
   const [quem, oque = ""] = nome.split(/, (.+)/);
   if (/^(mártires|bispos|presbíteros|apóstolos|religiosos|virgens)\b/.test(oque) || / e (?![a-z])/.test(quem)) return "Santos " + nome;
   const prenome = quem.split(" ")[0];
@@ -76,11 +76,27 @@ export interface JanelaLiturgia {
   corpo: string;
 }
 
-/** Tudo o que a janela "Liturgia de hoje" mostra. */
-export function janelaLiturgia(dt: Date): JanelaLiturgia {
+const SETA = (d: string) => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const CALENDARIO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+
+/** O calendário da janela: dia anterior, escolher a data, dia seguinte e (fora de hoje) voltar para hoje. */
+export function escolherDataHTML(dt: Date, hojeDt: Date): string {
+  return '<div class="lnav">' +
+    `<button type="button" class="lseta" data-lit-dia="-1" aria-label="Dia anterior">${SETA("M15 6l-6 6 6 6")}</button>` +
+    `<label class="lcal" title="Escolher outra data">${CALENDARIO}<span class="vh">Escolher a data da liturgia</span>` +
+    `<input type="date" data-lit-data value="${isoDe(dt)}" min="2000-01-01" max="2099-12-31"></label>` +
+    `<button type="button" class="lseta" data-lit-dia="1" aria-label="Dia seguinte">${SETA("M9 6l6 6-6 6")}</button></div>` +
+    (igual(dt, hojeDt) ? "" : '<button type="button" class="lhoje" data-lit-hoje>Voltar para hoje</button>');
+}
+
+/** Tudo o que a janela "Liturgia de hoje" mostra. hojeDt: o dia de hoje no aparelho (para o botão "Voltar para hoje"). */
+export function janelaLiturgia(dt: Date, hojeDt: Date = dt): JanelaLiturgia {
   const r = diaLiturgico(dt);
   const cor = corDoDia(r);
-  const [rot, txt] = destaque(dt, r);
+  const ehHoje = igual(dt, hojeDt);
+  const [rot0, txt] = destaque(dt, r);
+  /* em outro dia escolhido no calendário, "Hoje a Igreja..." vira "Neste dia a Igreja..." */
+  const rot = ehHoje ? rot0 : rot0.replace(/^Hoje /, "Neste dia ");
   const lt = leiturasDoDia(dt, r);
   const linha = (n: string, ref?: string) => (ref ? `<li><span>${n}</span><b>${esc(ref)}</b></li>` : "");
   const leituras = lt
@@ -93,10 +109,11 @@ export function janelaLiturgia(dt: Date): JanelaLiturgia {
     data: dataLonga(dt),
     titulo: nomeDoDia(r),
     corpo:
+      escolherDataHTML(dt, hojeDt) +
       `<p class="ltag"><i aria-hidden="true"></i>${NOME_COR[cor]} · ${esc(grauDoDia(dt, r))}</p>` +
       `<div class="ldestaque"><small>${esc(rot)}</small><b>${esc(txt)}</b></div>` +
       leituras +
-      '<p class="lconvite">Tome a sua Bíblia e medite as leituras que a Igreja propõe para hoje.</p>',
+      `<p class="lconvite">Tome a sua Bíblia e medite as leituras que a Igreja propõe para ${ehHoje ? "hoje" : "este dia"}.</p>`,
   };
 }
 
