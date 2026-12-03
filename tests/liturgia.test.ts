@@ -111,6 +111,12 @@ describe("início", () => {
     expect(cartaoLiturgiaHTML(D(2026, 11, 29))).toContain("lit-roxo");
     expect(cartaoLiturgiaHTML(D(2026, 11, 29))).toContain("1º Domingo do Advento");
   });
+  it("São Carlo Acutis: medalhão e a frase dele no fim do início", () => {
+    const h = inicioHTML(new Set(), D(2026, 11, 29));
+    expect(h).toContain('src="carlo-acutis.png" alt="São Carlo Acutis"');
+    expect(h).toContain("Estar sempre unido a Jesus, este é o meu projeto de vida.");
+    expect(h.indexOf("Estar sempre unido")).toBeGreaterThan(h.indexOf("Vai servir na Santa Missa hoje?"));
+  });
   it("o atalho do Praesto Sum convida quem vai servir na Missa", () => {
     const h = inicioHTML(new Set(), D(2026, 11, 29));
     expect(h).toContain("Vai servir na Santa Missa hoje?");

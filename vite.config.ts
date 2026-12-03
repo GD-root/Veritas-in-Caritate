@@ -15,7 +15,7 @@ export default defineConfig({
       filename: "sw.js",
       workbox: {
         /* nome do cache: mude a cada versão publicada para o aparelho baixar tudo de novo */
-        cacheId: "veritas-2.2.0",
+        cacheId: "veritas-2.3.0",
         globPatterns: ["**/*.{html,js,css,png,svg,webmanifest,json}"],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
