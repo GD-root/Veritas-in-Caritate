@@ -240,3 +240,17 @@ button.ponte{width:100%;font:inherit;text-align:left;cursor:pointer}
 .acutis{max-width:none;margin:18px 0 4px;padding:18px 16px 16px;border-radius:22px;background:var(--vidro);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--line);box-shadow:0 8px 24px #0000001a}
 .acutis blockquote,.acutis figcaption{max-width:28ch;margin-left:auto;margin-right:auto}
 .acutis .medalhao{box-shadow:0 0 0 5px var(--card),0 0 0 6px color-mix(in srgb,var(--ouro) 40%,transparent)}
+
+/* Balãozinho "Instalar o app" */
+.instalar{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));z-index:60;width:min(380px,calc(100% - 24px));display:flex;align-items:center;gap:10px;padding:9px 8px 9px 10px;border-radius:16px;background:color-mix(in srgb,var(--card) 58%,transparent);border:1px solid color-mix(in srgb,var(--ouro) 30%,transparent);box-shadow:0 6px 20px #0000001f;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);color:var(--ink);opacity:0;transform:translate(-50%,-14px);transition:opacity .3s,transform .3s;pointer-events:none}
+.instalar.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.instalar img{flex:none;width:36px;height:36px;border-radius:9px}
+.instalar .tx{flex:1;min-width:0;line-height:1.25}
+.instalar .tx b{display:block;font-size:14px}
+.instalar .tx span{display:block;font-size:12.5px;color:var(--muted)}
+.instalar .tx span b{display:inline;font-size:inherit;color:var(--ink)}
+.instalar .tx svg{vertical-align:-2px;color:var(--ouro)}
+.instalar .inst-ok{flex:none;font:inherit;font-size:13px;font-weight:700;color:var(--bg);background:var(--ouro);border:0;border-radius:99px;padding:7px 12px;cursor:pointer}
+.instalar .inst-x{flex:none;width:26px;height:26px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;padding:0}
+.instalar .inst-x:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+@media (prefers-reduced-motion:reduce){.instalar{transition:none}}
