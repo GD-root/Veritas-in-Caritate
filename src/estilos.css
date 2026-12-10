@@ -254,3 +254,6 @@ button.ponte{width:100%;font:inherit;text-align:left;cursor:pointer}
 .instalar .inst-x{flex:none;width:26px;height:26px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;padding:0}
 .instalar .inst-x:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
 @media (prefers-reduced-motion:reduce){.instalar{transition:none}}
+
+/* aviso de direitos no fim da tela inicial */
+.direitos{font-size:12px;opacity:.65;margin:10px 0 0;text-align:center;letter-spacing:.02em}

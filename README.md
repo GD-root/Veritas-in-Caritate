@@ -72,3 +72,7 @@ Não é mais preciso trocar o número de versão no `sw.js`: ele é gerado a cad
 - **Android:** Chrome › menu (três pontos) › "Instalar app".
 
 As passagens bíblicas estão resumidas; o texto completo do Catecismo está no site do Vaticano (os links precisam de internet).
+
+## Direitos
+
+© 2026 GD-root. Todos os direitos reservados. Veja o arquivo [LICENSE](LICENSE): o código está visível, mas não é livre para copiar, republicar ou usar comercialmente.
