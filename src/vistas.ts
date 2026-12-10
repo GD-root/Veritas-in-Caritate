@@ -120,7 +120,7 @@ export function inicioHTML(l: Lidas, dia: Date = hoje()): string {
     '<figure class="acutis"><span class="medalhao"><img src="carlo-acutis.png" alt="São Carlo Acutis" width="96" height="130"></span><blockquote>“Estar sempre unido a Jesus, este é o meu projeto de vida.”</blockquote><figcaption>São Carlo Acutis</figcaption></figure>' +
     '<section class="painel centro sobre"><p>Para entender a fé, crescer nela e saber explicar com serenidade o que a Igreja crê e por quê: a passagem da Bíblia, o número do Catecismo e a voz dos primeiros cristãos.</p>' +
     "<p>As passagens bíblicas estão resumidas: abra a sua Bíblia na referência para ler o texto. Os números do Catecismo seguem o Catecismo da Igreja Católica. Conhecer a verdade para vivê-la e partilhá-la com caridade: quem pergunta merece respeito, mesmo quando discorda.</p>" +
-    '<p class="verso">“Seguindo a verdade na caridade.”<small>Efésios 4,15</small></p></section>';
+    '<p class="verso">“Seguindo a verdade na caridade.”<small>Efésios 4,15</small></p><p class="direitos">© 2026 GD-root · Todos os direitos reservados</p></section>';
 }
 
 /* ---------------- Temas (os quatro livros) ---------------- */
