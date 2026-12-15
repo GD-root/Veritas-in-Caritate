@@ -37,9 +37,10 @@ function especial(_q: string, n: string): Resposta | null {
 
 export const CONFIG_VERITAS: ConfigAssistente = {
   app: "Veritas in Caritate",
-  /* provisório: o nome e o santo do Veritas ainda serão escolhidos */
-  nome: "Tira-dúvidas",
-  rosto: "icone-192.png",
+  /* Santo Agostinho: "Tolle, lege" (toma e lê) é a voz que ele ouviu na conversão (Confissões VIII, 12) */
+  nome: "Tolle, lege",
+  rosto: "agostinho-rosto.png",
+  saudacao: "Salve Maria! <i>Tolle, lege</i>: toma e lê. Qual é a sua dúvida sobre a fé? Escreva ou toque numa das perguntas abaixo.",
   chips: ["Por que rezar a Maria?", "Purgatório está na Bíblia?", "Imagens são idolatria?", "Maria teve outros filhos?", "Por que fazemos o sinal da cruz?", "O que é a Opus Dei?"],
   temas: [...TEMAS.flatMap((t) => t.blocos.map((b) => b.nome)).slice(0, 6), "Gestos e sinais", "Comunidades"],
   indice,

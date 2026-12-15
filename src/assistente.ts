@@ -31,6 +31,8 @@ export interface ConfigAssistente {
   nome: string;
   /** imagem redonda do assistente, em public/ */
   rosto: string;
+  /** primeira mensagem; padrão "Salve Maria! Como posso te ajudar?..." */
+  saudacao?: string;
   /** perguntas prontas mostradas depois da saudação */
   chips: string[];
   /** temas sugeridos quando nada é encontrado */
@@ -276,7 +278,7 @@ export function montarAssistente(cfg: ConfigAssistente): { abrir: () => void; bo
 
   function abrir(): void {
     if (!msgs.childElementCount)
-      dizer({ texto: "Salve Maria! Como posso te ajudar? Escreva sua dúvida ou toque numa das perguntas abaixo.", chips: cfg.chips });
+      dizer({ texto: cfg.saudacao || "Salve Maria! Como posso te ajudar? Escreva sua dúvida ou toque numa das perguntas abaixo.", chips: cfg.chips });
     dlg.showModal();
     if (matchMedia("(pointer: fine)").matches) campo.focus();
   }

@@ -262,7 +262,7 @@ if ("serviceWorker" in navigator) {
 }
 
 /* Balãozinho "Instalar o app" (só no navegador, nunca no app já instalado) */
-/* Assistente: chat guiado que responde com as fichas do app */
+/* Tolle, lege: chat guiado com Santo Agostinho, que responde com as fichas do app */
 montarAssistente(CONFIG_VERITAS);
 
 ligarInstalar("Veritas in Caritate");

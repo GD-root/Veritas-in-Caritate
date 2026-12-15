@@ -309,3 +309,4 @@ button.ponte{width:100%;font:inherit;text-align:left;cursor:pointer}
 @media (max-width:600px){.ast{width:100%;max-width:100%;height:calc(100% - 28px);margin:auto 0 0;border-radius:24px 24px 0 0}}
 :root{--ast-fundo:var(--bg);--ast-cartao:var(--card);--ast-acento:var(--accent);--ast-sobre-acento:var(--bg);--ast-texto:var(--ink);--ast-linha:var(--line);--ast-suave:var(--muted)}
 .ast-btn{right:max(16px,calc(50% - 344px))}
+.ast-top h2{font-family:var(--display);letter-spacing:.03em}
