@@ -1,6 +1,8 @@
 /* Veritas in Caritate: navegação entre as telas, o papel de parede de cada tema e os toques. */
 import "./estilos.css";
 import { ligarInstalar } from "./instalar";
+import { montarAssistente } from "./assistente";
+import { CONFIG_VERITAS } from "./assistente-veritas";
 import { TEMAS } from "./dados";
 import { janelaCatecismo, textoParaCopiar } from "./telas";
 import { CATEGORIAS, categoriaConhecerHTML, conhecerHTML, itemConhecerHTML } from "./conhecer";
@@ -260,4 +262,7 @@ if ("serviceWorker" in navigator) {
 }
 
 /* Balãozinho "Instalar o app" (só no navegador, nunca no app já instalado) */
+/* Assistente: chat guiado que responde com as fichas do app */
+montarAssistente(CONFIG_VERITAS);
+
 ligarInstalar("Veritas in Caritate");
