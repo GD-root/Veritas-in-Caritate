@@ -40,6 +40,7 @@ export const CONFIG_VERITAS: ConfigAssistente = {
   /* Santo Agostinho: "Tolle, lege" (toma e lê) é a voz que ele ouviu na conversão (Confissões VIII, 12) */
   nome: "Tolle, lege",
   rosto: "agostinho-rosto.png",
+  despedida: "Que bom que ajudei! Que Deus te abençoe. Como dizia Santo Agostinho: <i>“Fizestes-nos para Vós, Senhor, e inquieto está o nosso coração enquanto não repousa em Vós.”</i>",
   saudacao: "Salve Maria! <i>Tolle, lege</i>: toma e lê. Qual é a sua dúvida sobre a fé? Escreva ou toque numa das perguntas abaixo.",
   chips: ["Por que rezar a Maria?", "Purgatório está na Bíblia?", "Imagens são idolatria?", "Maria teve outros filhos?", "Por que fazemos o sinal da cruz?", "O que é a Opus Dei?"],
   temas: [...TEMAS.flatMap((t) => t.blocos.map((b) => b.nome)).slice(0, 6), "Gestos e sinais", "Comunidades"],

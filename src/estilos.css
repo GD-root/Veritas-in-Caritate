@@ -310,3 +310,4 @@ button.ponte{width:100%;font:inherit;text-align:left;cursor:pointer}
 :root{--ast-fundo:var(--bg);--ast-cartao:var(--card);--ast-acento:var(--accent);--ast-sobre-acento:var(--bg);--ast-texto:var(--ink);--ast-linha:var(--line);--ast-suave:var(--muted)}
 .ast-btn{right:max(16px,calc(50% - 344px))}
 .ast-top h2{font-family:var(--display);letter-spacing:.03em}
+.ast-depois{margin:10px 0 0!important;font-weight:600}
