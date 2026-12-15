@@ -311,3 +311,5 @@ button.ponte{width:100%;font:inherit;text-align:left;cursor:pointer}
 .ast-btn{right:max(16px,calc(50% - 344px))}
 .ast-top h2{font-family:var(--display);letter-spacing:.03em}
 .ast-depois{margin:10px 0 0!important;font-weight:600}
+/* título e frase do chat sempre centralizados (o rosto e o X têm a mesma largura, então o meio fica certo) */
+.ast-top div,.ast-top h2,.ast-top small{text-align:center}
