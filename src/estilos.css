@@ -315,3 +315,6 @@ button.ponte{width:100%;font:inherit;text-align:left;cursor:pointer}
 .ast-top div,.ast-top h2,.ast-top small{text-align:center}
 /* ícone do altar do Praesto Sum: já tem moldura dourada e cantos próprios */
 .ponte img[src="praesto-sum.png"]{border-radius:0;box-shadow:none;filter:drop-shadow(0 3px 6px #0006)}
+/* link para o Guia do Veritas no Notion */
+.sobre .guia{font-size:13.5px;text-align:center}
+.sobre .guia a{color:var(--ouro);font-weight:700;text-decoration:underline;text-underline-offset:3px}
